@@ -1,0 +1,24 @@
+*** Facebook Login API
+   This is for setting up the login with facebook account. Please follow the instructions given in the following link [[https://developers.facebook.com/docs/facebook-login]]
+
+*** Google Login API 
+This is for setting up the login using google account. Please follow the instructions given in the following link. 
+[[https://support.google.com/googleapi/answer/6158849?hl=en]]
+
+=In addition creating a clientId and secret, you will also need to turn on Google+ API access. This is available from the API dashboard in Google console.=
+
+*** GA Tracking ID
+This is for tracking the analytics using Google Analytics. Please follow the link to setup the GA.
+[[https://support.google.com/analytics/answer/1008080?hl=en]]
+
+*** MailChimp and Mandrill App
+
+First Open [[https://mandrillapp.com/login/]] and then click on login through mailchimp, create an account in Mailchimp and add mandrill app in the account settings by following [[https://kb.mailchimp.com/mandrill/add-or-remove-mandrill]]
+
+Then reopen mandrill app page and set up the Domain name, Go to Settings, And create an API key for login.
+
+*** Setting Up New Relic
+
+Sign Up for the New Relic to monitor the errors in the production environement. New relic sends the errors info the the setup mail adresses. You can follow the instructions at [[https://docs.newrelic.com/docs/accounts/install-new-relic/account-setup/create-your-new-relic-account]] . 
+Select the New Relic APM service after that signup and set the Rails agent as given in the service. You can also follow these instructions [[https://docs.newrelic.com/docs/agents/ruby-agent/getting-started/introduction-new-relic-ruby]]
+
