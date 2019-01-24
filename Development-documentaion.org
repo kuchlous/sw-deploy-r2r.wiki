@@ -47,8 +47,7 @@
       docker --version
       git --version
     #+END_SRC
-  - ssh into the machine where nginx should be run. This node will be
-    used as the docker swarm manager. Let's call this the 'nginx server'
+  - ssh into the machine where rails should be run. Let's call this the 'rails server'
 
   - Clone application  repositories  to rails server
     #+BEGIN_SRC shell-script
@@ -71,10 +70,12 @@
     username: spp_user
     host: sw-postgres 
     #+END_SRC
+  
+  - ssh into the machine where nginx should be run. This node will be
+    used as the docker swarm manager. Let's call this the 'nginx server'
 
-  - Clone the deployment repository and checkout to the 'hamon_multiple_host' branch
+  - Clone the deployment repository and checkout to the 'hamon_rails_pull_update' branch
     #+BEGIN_SRC shell-script
-      back to nginx server  
       git clone https://github.com/kuchlous/sw-deploy-r2r.git
       cd sw-deploy-r2r
       git checkout hamon_rails_pull_update
