@@ -69,10 +69,7 @@
     database: spp
     timeout: 5000
     username: spp_user
-    host: sw-postgres
-
-
-    
+    host: sw-postgres 
     #+END_SRC
 
   - Clone the deployment repository and checkout to the 'hamon_multiple_host' branch
