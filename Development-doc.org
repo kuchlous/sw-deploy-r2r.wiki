@@ -58,6 +58,23 @@
     git clone https://github.com/PrathamBooks/sw-js.git
     #+END_SRC
 
+  - Edit spp/config/database.yml
+    add a new line in "host: sw-postgres" in it 
+    #+BEGIN_SRC
+    looks like after edit
+    default: &default
+    adapter: postgresql
+    encoding: unicode
+    pool: 5
+    database: spp
+    timeout: 5000
+    username: spp_user
+    host: sw-postgres
+
+
+    
+    #+END_SRC
+
   - Clone the deployment repository and checkout to the 'hamon_multiple_host' branch
     #+BEGIN_SRC shell-script
       back to nginx server  
