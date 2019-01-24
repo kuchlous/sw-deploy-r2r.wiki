@@ -56,8 +56,8 @@
     cd workdir
     git clone https://github.com/PrathamBooks/spp.git
     git clone https://github.com/PrathamBooks/sw-js.git
+    # Bulding the react app should be done by the developer
     #+END_SRC
-
   - Edit spp/config/database.yml
     add a new line "host: sw-postgres" in it 
     #+BEGIN_SRC
