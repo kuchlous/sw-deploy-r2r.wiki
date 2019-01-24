@@ -1,4 +1,4 @@
-* Deploy docker containers
+* Develop docker containers
   - Create ubuntu server machines (One server per each of the 5
     services is recommended, though multiple services can be run on
     same machine. Atleast 4GB of RAM is recommended for running
@@ -49,24 +49,68 @@
     #+END_SRC
   - ssh into the machine where nginx should be run. This node will be
     used as the docker swarm manager. Let's call this the 'nginx server'
+
+  - Clone application  repositories  to nginx server
+    #+BEGIN_SRC shell-script
+    mkdir workdir
+    cd workdir
+    git clone https://github.com/PrathamBooks/spp.git
+    git clone https://github.com/PrathamBooks/sw-js.git
+    #+END_SRC
+
   - Clone the deployment repository and checkout to the 'hamon_multiple_host' branch
     #+BEGIN_SRC shell-script
+      cd ~  
       git clone https://github.com/kuchlous/sw-deploy-r2r.git
       cd sw-deploy-r2r
-      git checkout hamon_multiple_host
+      git checkout hamon_rails_pull_update
       cd hamon
     #+END_SRC
 
   - Copy the ssh key that can used to connect to all the machines to
     nginx server
 
-  - Edit the 'config' file and set appropriate values.
+  - Edit the 'dev-config' file and set appropriate values.
 
     'USER' is the username which will be used to ssh into the machines
-    (The default user for all ubuntu machines in aws is 'ubuntu').
+    (The default user for all Ubuntu machines in aws is 'ubuntu').
 
     'SSH_KEY' is the path to the ssh key mentioned above.
 
     'SHARED_DIR' is the path to a directory which will be used by the
     rails application. It wil be automatically created on the machine
     which runs the rails application.
+
+    'WORKDIR' is the path to the directory which application belongings
+    (path to workdir)
+
+    The names of the services should be set to the IP addresses of the
+    instances which should run them. If multiple services are supposed
+    to run the same machine, the same IP address can be set as the
+    value for those services.(For example if elasticsearch should be
+    on 192.168.1.1 and nginx and rails should be on 192.168.1.2, then
+    these values in the config would look like
+    #+BEGIN_SRC shell-script
+      ELASTIC=192.168.1.1
+      SW_APP=192.168.1.2
+      NGINX=192.168.1.2
+    #+END_SRC
+
+    The other keys are for using third party services. Steps to obtain
+    them are detailed [[https://github.com/kuchlous/sw-deploy-r2r/wiki/Obtaining-api-keys][here]].
+    If these keys are not set, then those services will be unusable.
+
+  - Run
+    #+BEGIN_SRC shell-script
+      bash dev-deploy.sh
+    #+END_SRC
+
+    Wait for sometime and then go to the ip address of nginx server
+    with your browser.
+    
+*** Known issue
+    In very rare cases just after deployment, containers can have
+    problems connecting to each other due to internal DNS resolution
+    issues with docker swarm.  To mitigate this, we check for the
+    issue after deployment and if it has happened, the containers are
+    redeployed.  
