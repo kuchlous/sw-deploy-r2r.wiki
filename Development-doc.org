@@ -50,7 +50,7 @@
   - ssh into the machine where nginx should be run. This node will be
     used as the docker swarm manager. Let's call this the 'nginx server'
 
-  - Clone application  repositories  to nginx server
+  - Clone application  repositories  to rails server
     #+BEGIN_SRC shell-script
     mkdir workdir
     cd workdir
@@ -60,7 +60,7 @@
 
   - Clone the deployment repository and checkout to the 'hamon_multiple_host' branch
     #+BEGIN_SRC shell-script
-      cd ~  
+      back to nginx server  
       git clone https://github.com/kuchlous/sw-deploy-r2r.git
       cd sw-deploy-r2r
       git checkout hamon_rails_pull_update
@@ -80,9 +80,6 @@
     'SHARED_DIR' is the path to a directory which will be used by the
     rails application. It wil be automatically created on the machine
     which runs the rails application.
-
-    'APP_DIR' is the path to the directory which application belongings
-    (path to workdir)
 
     The names of the services should be set to the IP addresses of the
     instances which should run them. If multiple services are supposed
