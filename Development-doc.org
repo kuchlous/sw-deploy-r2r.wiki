@@ -1,0 +1,47 @@
+*** Development docker containers
+   - Create ubuntu server machines (One server per each of the 5
+     services is recommended, though multiple services can be run on same
+     machine. Atleast 4GB of RAM is recommended for running elasticsearch)
+     on any provider(aws, google, etc..) 
+   
+   - Open ports TCP 2377, TCP and UDP
+     7946 and UDP 4789 on all machines. These ports are used by docker to
+     communicate between nodes. Make sure that the port ¡®80¡¯ and ¡®443¡¯(for
+     https) is open and accepting connections on the machine intended to
+     run ¡®nginx¡¯.  On aws, opening ports can be managed by editing the
+     instance¡¯s security group. See documentation here.
+
+    - On google cloud platform, the necessary firewall rules need to be
+       created and assigned to the instances. See here.
+
+   Install git and docker on all machines. docker version needs to be
+   18.09.1-rc1 or greater.  docker:
+
+   If docker is not already installed then:
+
+   curl -fsSL https://get.docker.com -o get-docker.sh CHANNEL="test" sh
+   get-docker.sh
+    
+   This will also install git. If you are not using this method, you can
+   install git using
+
+   sudo apt-get update sudo apt-get install git
+    
+   If docker is already installed and is running a lower version, then do
+   the following to update
+
+# Uninstall current version
+   sudo apt-get purge docker*
+
+# Install latest version
+   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key
+   add - sudo add-apt-repository "deb [arch=amd64]
+   https://download.docker.com/linux/ubuntu bionic test" sudo apt update
+   sudo apt install docker-ce
+    
+   Make sure of the install by running
+   
+   docker --version git --version
+    
+   ssh into the machine where nginx should be run. This node will be used
+   as the docker swarm manager. Let¡¯s call this the ¡®nginx server¡¯
