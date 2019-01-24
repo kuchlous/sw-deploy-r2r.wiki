@@ -1,47 +1,72 @@
-*** Development docker containers
-   - Create ubuntu server machines (One server per each of the 5
-     services is recommended, though multiple services can be run on same
-     machine. Atleast 4GB of RAM is recommended for running elasticsearch)
-     on any provider(aws, google, etc..) 
-   
-   - Open ports TCP 2377, TCP and UDP
-     7946 and UDP 4789 on all machines. These ports are used by docker to
-     communicate between nodes. Make sure that the port ¡®80¡¯ and ¡®443¡¯(for
-     https) is open and accepting connections on the machine intended to
-     run ¡®nginx¡¯.  On aws, opening ports can be managed by editing the
-     instance¡¯s security group. See documentation here.
+* Deploy docker containers
+  - Create ubuntu server machines (One server per each of the 5
+    services is recommended, though multiple services can be run on
+    same machine. Atleast 4GB of RAM is recommended for running
+    elasticsearch) on any provider(aws, google, etc..)
+  - Open ports TCP 2377, TCP and UDP 7946 and UDP 4789 on all
+    machines. These ports are used by docker to communicate between
+    nodes. Make sure that the port '80' and '443'(for https) is open
+    and accepting connections on the machine intended to run 'nginx'.
 
-    - On google cloud platform, the necessary firewall rules need to be
-       created and assigned to the instances. See here.
+    On aws, opening ports can be managed by editing the instance's
+    security group. See documentation [[https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html#working-with-security-groups][here]].
 
-   Install git and docker on all machines. docker version needs to be
-   18.09.1-rc1 or greater.  docker:
+    On google cloud platform, the necessary firewall rules need to be
+    created and assigned to the instances. See [[https://cloud.google.com/vpc/docs/using-firewalls][here]].
 
-   If docker is not already installed then:
+  - Install git and docker on all machines. docker version needs to be
+    18.09.1-rc1 or greater.
+  
+    docker:
 
-   curl -fsSL https://get.docker.com -o get-docker.sh CHANNEL="test" sh
-   get-docker.sh
-    
-   This will also install git. If you are not using this method, you can
-   install git using
+    If docker is not already installed then:
+    #+BEGIN_SRC shell-script
+      curl -fsSL https://get.docker.com -o get-docker.sh
+      CHANNEL="test" sh get-docker.sh
+    #+END_SRC
+    This will also install git. If you are not using this method, you can install git using 
+     #+BEGIN_SRC shell-script
+      sudo apt-get update 
+      sudo apt-get install git
+    #+END_SRC
 
-   sudo apt-get update sudo apt-get install git
-    
-   If docker is already installed and is running a lower version, then do
-   the following to update
+    If docker is already installed and is running a lower version,
+    then do the following to update
+    #+BEGIN_SRC shell-script
+      # Uninstall current version
+      sudo apt-get purge docker*
 
-# Uninstall current version
-   sudo apt-get purge docker*
+      # Install latest version
+      curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+      sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic test"
+      sudo apt update
+      sudo apt install docker-ce
+    #+END_SRC
+    Make sure of the install by running
+    #+BEGIN_SRC shell-script
+      docker --version
+      git --version
+    #+END_SRC
+  - ssh into the machine where nginx should be run. This node will be
+    used as the docker swarm manager. Let's call this the 'nginx server'
+  - Clone the deployment repository and checkout to the 'hamon_multiple_host' branch
+    #+BEGIN_SRC shell-script
+      git clone https://github.com/kuchlous/sw-deploy-r2r.git
+      cd sw-deploy-r2r
+      git checkout hamon_multiple_host
+      cd hamon
+    #+END_SRC
 
-# Install latest version
-   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key
-   add - sudo add-apt-repository "deb [arch=amd64]
-   https://download.docker.com/linux/ubuntu bionic test" sudo apt update
-   sudo apt install docker-ce
-    
-   Make sure of the install by running
-   
-   docker --version git --version
-    
-   ssh into the machine where nginx should be run. This node will be used
-   as the docker swarm manager. Let¡¯s call this the ¡®nginx server¡¯
+  - Copy the ssh key that can used to connect to all the machines to
+    nginx server
+
+  - Edit the 'config' file and set appropriate values.
+
+    'USER' is the username which will be used to ssh into the machines
+    (The default user for all ubuntu machines in aws is 'ubuntu').
+
+    'SSH_KEY' is the path to the ssh key mentioned above.
+
+    'SHARED_DIR' is the path to a directory which will be used by the
+    rails application. It wil be automatically created on the machine
+    which runs the rails application.
