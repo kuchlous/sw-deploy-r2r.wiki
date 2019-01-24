@@ -81,7 +81,7 @@
     rails application. It wil be automatically created on the machine
     which runs the rails application.
 
-    'WORKDIR' is the path to the directory which application belongings
+    'APP_DIR' is the path to the directory which application belongings
     (path to workdir)
 
     The names of the services should be set to the IP addresses of the
