@@ -59,9 +59,9 @@
     #+END_SRC
 
   - Edit spp/config/database.yml
-    add a new line in "host: sw-postgres" in it 
+    add a new line "host: sw-postgres" in it 
     #+BEGIN_SRC
-    looks like after edit
+    #looks like after edit
     default: &default
     adapter: postgresql
     encoding: unicode
