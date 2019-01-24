@@ -1,4 +1,4 @@
-* Develop docker containers
+* Develop using docker containers
   - Create ubuntu server machines (One server per each of the 5
     services is recommended, though multiple services can be run on
     same machine. Atleast 4GB of RAM is recommended for running
