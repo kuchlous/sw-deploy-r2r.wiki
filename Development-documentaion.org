@@ -49,7 +49,7 @@
     #+END_SRC
   - ssh into the machine where rails should be run. Let's call this the 'rails server'
 
-  - Clone application  repositories  to rails server
+  - Clone application  repositories  to a directory called 'workdir' in rails server 
     #+BEGIN_SRC shell-script
     mkdir workdir
     cd workdir
@@ -96,6 +96,10 @@
     'SHARED_DIR' is the path to a directory which will be used by the
     rails application. It wil be automatically created on the machine
     which runs the rails application.
+
+    'WORKDIR' is the absolute path to the directory where 'spp' and 'sw-js' are cloned.
+    This directory will be mounted into the rails container, so, any files put inside this
+    directory will be available inside the container.
 
     The names of the services should be set to the IP addresses of the
     instances which should run them. If multiple services are supposed
