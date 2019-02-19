@@ -18,8 +18,9 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
     On google cloud platform, the necessary firewall rules need to be
     created and assigned to the instances. See [[https://cloud.google.com/vpc/docs/using-firewalls][here]].
 
-  - SSH_KEY : keys are an access credential that is used in the SSH protocol. See documentation for how use it [[https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys][here]]
-
+  - SSH_KEY : Can use to access the vps created above. See documentation for how use it in 
+    - GCP [[https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys][here]]
+    - AWS [[https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html][here]]
 ** Machine Setup
 
   - Install git and docker on all machines. docker version needs to be
@@ -78,7 +79,7 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
     'SSH_KEY' is the path to the ssh key mentioned above.
     
     'SHARED_DIR' is the path to a directory which will be used by the
-    rails application. It wil be automatically created on the machine
+    rails application to store logs and other data. It wil be automatically created on the machine
     which runs the rails application.
     
     The names of the services should be set to the IP addresses of the
@@ -94,11 +95,13 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
       NGINX=192.168.1.2
       POSTGRES=192.168.1.3
       COUCH=192.168.1.3
+
+      For a single machine installation all values set to the same ip
     #+END_SRC 
   
     The other keys are for using third party services. Steps to obtain
     them are detailed [[https://github.com/kuchlous/sw-deploy-r2r/wiki/Obtaining-api-keys][here]]. If these keys 
-    are not set, then those services will be unusable.If facebook keys are not provided then facebook will not 
+    are not set, then those services will be unusable.If facebook keys are not provided then facebook login will not 
     work. If google key not set then google will not work
     
   - Run
@@ -110,12 +113,12 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
     with your browser.
 
 ** Development
-   This provides dockerized environment for developing 'spp' and 'sw-js' developers.
-   In case of serving application from outside of the container. For that
+   This provides dockerized environment for developing 'spp' and 'sw-js' projects.
 
   - ssh into the machine where rails should be run. Let's call this the 'rails server'
 
-  - Clone application  repositories  to a directory called 'workdir' in rails server 
+  - Clone application  repositories  to a directory called 'workdir' in rails server (This can be any
+    directory. see "WORKDIR" in config section given below) 
     #+BEGIN_SRC shell-script
     mkdir workdir
     cd workdir
