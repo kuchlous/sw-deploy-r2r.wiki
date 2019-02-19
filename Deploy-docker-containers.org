@@ -2,7 +2,7 @@ StoryWeaver has five services: The storyweaver application (Rails backend + Reac
 couchbase, elasticsearch, and nginx.
 This documentation will lay out the steps to deploy StoryWeaver on your server 
 
-* Prerequisites
+** Prerequisites
   - Create required number of vps running ubuntu 18.04. If you are going to create one for each 
     service go with five or if you are going for single system install, create one.
     Note that elasticseach requires atleast 4GB of memory so please keep in mind when creating servers.
