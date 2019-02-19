@@ -158,12 +158,12 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
      This directory will be mounted into the rails container, so, any files put inside this
      directory will be available inside the container.
  
-   - Run
-     #+BEGIN_SRC shell-script
-      bash dev-deploy.sh
-     #+END_SRC
+  - Run
+    #+BEGIN_SRC shell-script
+     bash dev-deploy.sh
+    #+END_SRC
 
-     Wait for sometime and then go to the ip address of nginx server
+    Wait for sometime and then go to the ip address of nginx server
     
 *** Known issue
     In very rare cases just after deployment, containers can have
