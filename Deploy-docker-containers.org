@@ -144,6 +144,26 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
     ...
     #+END_SRC
 
+  - Clone the deployment repository and checkout to the 'hamon_rails_pull_update' branch
+    #+BEGIN_SRC shell-script
+      git clone https://github.com/kuchlous/sw-deploy-r2r.git
+      cd sw-deploy-r2r
+      git checkout hamon_rails_pull_update
+      cd hamon
+    #+END_SRC
+
+  - Edit the 'dev-config' file and set appropriate values.(Keys are same as in deploy config)
+    Difference:
+     'WORKDIR' is the absolute path to the directory where 'spp' and 'sw-js' are cloned.
+     This directory will be mounted into the rails container, so, any files put inside this
+     directory will be available inside the container.
+ 
+   - Run
+     #+BEGIN_SRC shell-script
+      bash dev-deploy.sh
+     #+END_SRC
+
+     Wait for sometime and then go to the ip address of nginx server
     
 *** Known issue
     In very rare cases just after deployment, containers can have
