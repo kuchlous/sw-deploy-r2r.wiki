@@ -1,18 +1,26 @@
-* Develop using docker containers
-  - Create ubuntu server machines (One server per each of the 5
-    services is recommended, though multiple services can be run on
-    same machine. Atleast 4GB of RAM is recommended for running
-    elasticsearch) on any provider(aws, google, etc..)
+StoryWeaver has five services: The storyweaver application (Rails backend + React frontend), Postgress database, 
+couchbase, elasticsearch, and nginx.
+This documentation will lay out the steps to deploy StoryWeaver on your server 
+
+* Prerequisites
+  - Create required number of vps running ubuntu 18.04. If you are going to create one for each 
+    service go with five or if you are going for single system install, create one.
+    Note that elasticseach requires atleast 4GB of memory so please keep in mind when creating servers.
+  
   - Open ports TCP 2377, TCP and UDP 7946 and UDP 4789 on all
     machines. These ports are used by docker to communicate between
     nodes. Make sure that the port '80' and '443'(for https) is open
     and accepting connections on the machine intended to run 'nginx'.
-
+  
     On aws, opening ports can be managed by editing the instance's
     security group. See documentation [[https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html#working-with-security-groups][here]].
 
     On google cloud platform, the necessary firewall rules need to be
     created and assigned to the instances. See [[https://cloud.google.com/vpc/docs/using-firewalls][here]].
+
+  - SSH_KEY : keys are an access credential that is used in the SSH protocol. See documentation for how use it [[https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys][here]]
+
+* Machine Setup
 
   - Install git and docker on all machines. docker version needs to be
     18.09.1-rc1 or greater.
@@ -47,36 +55,12 @@
       docker --version
       git --version
     #+END_SRC
-  - ssh into the machine where rails should be run. Let's call this the 'rails server'
 
-  - Clone application  repositories  to a directory called 'workdir' in rails server 
-    #+BEGIN_SRC shell-script
-    mkdir workdir
-    cd workdir
-    git clone https://github.com/PrathamBooks/spp.git
-    git clone https://github.com/PrathamBooks/sw-js.git
-    # Make sure "gem tzinfo-data" in Gem file
-    # Bulding the react app should be done by the developer
-    #+END_SRC
-  - Edit spp/config/database.yml
-    add a new line "host: sw-postgres" in it 
-    #+BEGIN_SRC
-    #looks like after edit
-    default: &default
-    adapter: postgresql
-    encoding: unicode
-    pool: 5
-    database: spp
-    timeout: 5000
-    username: spp_user
-    host: sw-postgres 
-    #+END_SRC
-  
+  - Place the ssh key to server which suppose to run nginx service
+
+* Deployment
   - ssh into the machine where nginx should be run. This node will be
     used as the docker swarm manager. Let's call this the 'nginx server'
-  
-  - Copy the ssh key that can used to connect to all the machines to
-    nginx server
 
   - Clone the deployment repository and checkout to the 'hamon_rails_pull_update' branch
     #+BEGIN_SRC shell-script
@@ -86,48 +70,32 @@
       cd hamon
     #+END_SRC
 
-  - Edit the 'dev-config' file and set appropriate values.
-
+  - Edit the 'config' file and set appropriate values.
+   
     'USER' is the username which will be used to ssh into the machines
-    (The default user for all Ubuntu machines in aws is 'ubuntu').
+    (The default user for all ubuntu machines in aws is 'ubuntu').
 
     'SSH_KEY' is the path to the ssh key mentioned above.
-
+    
     'SHARED_DIR' is the path to a directory which will be used by the
     rails application. It wil be automatically created on the machine
     which runs the rails application.
-
-    'WORKDIR' is the absolute path to the directory where 'spp' and 'sw-js' are cloned.
-    This directory will be mounted into the rails container, so, any files put inside this
-    directory will be available inside the container.
-
+    
     The names of the services should be set to the IP addresses of the
     instances which should run them. If multiple services are supposed
     to run the same machine, the same IP address can be set as the
     value for those services.(For example if elasticsearch should be
-    on 192.168.1.1 and nginx and rails should be on 192.168.1.2, then
+    on 192.168.1.1 and nginx and rails should be on 192.168.1.2 postgres and couchbase on 192.168.1.3, then
     these values in the config would look like
     #+BEGIN_SRC shell-script
       ELASTIC=192.168.1.1
       SW_APP=192.168.1.2
       NGINX=192.168.1.2
-    #+END_SRC
-
+      POSTGRES=192.168.1.3
+      COUCH=192.168.1.3
+    #+END_SRC 
+  
     The other keys are for using third party services. Steps to obtain
-    them are detailed [[https://github.com/kuchlous/sw-deploy-r2r/wiki/Obtaining-api-keys][here]].
-    If these keys are not set, then those services will be unusable.
+    them are detailed [[https://github.com/kuchlous/sw-deploy-r2r/wiki/Obtaining-api-keys][here]]. If these keys 
+    are not set, then those services will be unusable.
 
-  - Run
-    #+BEGIN_SRC shell-script
-      bash dev-deploy.sh
-    #+END_SRC
-
-    Wait for sometime and then go to the ip address of nginx server
-    with your browser.
-    
-*** Known issue
-    In very rare cases just after deployment, containers can have
-    problems connecting to each other due to internal DNS resolution
-    issues with docker swarm.  To mitigate this, we check for the
-    issue after deployment and if it has happened, the containers are
-    redeployed.  
