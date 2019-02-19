@@ -67,7 +67,7 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
     #+BEGIN_SRC shell-script
       git clone https://github.com/kuchlous/sw-deploy-r2r.git
       cd sw-deploy-r2r
-      git checkout hamon_rails_pull_update
+      git checkout hamon_multiple_host
       cd hamon
     #+END_SRC
 
