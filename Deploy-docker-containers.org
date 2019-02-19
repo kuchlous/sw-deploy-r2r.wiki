@@ -96,7 +96,7 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
       POSTGRES=192.168.1.3
       COUCH=192.168.1.3
 
-      For a single machine installation all values set to the same ip
+      #For a single machine installation set all values to the same ip
     #+END_SRC 
   
     The other keys are for using third party services. Steps to obtain
