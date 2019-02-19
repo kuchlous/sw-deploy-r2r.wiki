@@ -108,6 +108,12 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
 
     Wait for sometime and then go to the ip address of nginx server
     with your browser.
+
+** Development
+   This provides dockerized environment for developing 'spp' and 'sw-js' developers.
+   In case of serving application from outside of the container for that clone the application
+   repositories in to a directory named as WORKDIR
+      
     
 *** Known issue
     In very rare cases just after deployment, containers can have
