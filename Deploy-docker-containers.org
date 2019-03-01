@@ -21,6 +21,8 @@ to deploy StoryWeaver on your server.
     On google cloud platform, the necessary firewall rules need to be
     created and assigned to the instances. See [[https://cloud.google.com/vpc/docs/using-firewalls][here]].
 
+    Documentation for digital ocean can be found [[https://www.digitalocean.com/docs/networking/firewalls/how-to/configure-rules/][here]]
+
   - SSH_KEY : An ssh key that can be used to access the machines
     created above. You can create a new key or use an existing
     one. The steps for creating a new key or using an existing one
