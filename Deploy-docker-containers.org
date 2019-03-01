@@ -1,11 +1,14 @@
-StoryWeaver has five services: The storyweaver application (Rails backend + React frontend), Postgress database, 
-couchbase, elasticsearch, and nginx.
-This documentation will lay out the steps to deploy StoryWeaver on your server 
+StoryWeaver has five services: The storyweaver application (Rails
+backend + React frontend), Postgress database, couchbase,
+elasticsearch, and nginx.  This documentation will lay out the steps
+to deploy StoryWeaver on your server.
 
 ** Prerequisites
-  - Create required number of vps running ubuntu 18.04. If you are going to create one for each 
-    service go with five or if you are going for single system install, create one.
-    Note that elasticseach requires atleast 4GB of memory so please keep in mind when creating servers.
+  - Create required number of vps running ubuntu 18.04. If you are
+    going to create one for each service go with five or if you are
+    going for single system install, create one.  Note that
+    elasticseach requires atleast 4GB of memory so please keep in mind
+    when creating servers.
   
   - Open ports TCP 2377, TCP and UDP 7946 and UDP 4789 on all
     machines. These ports are used by docker to communicate between
@@ -18,7 +21,11 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
     On google cloud platform, the necessary firewall rules need to be
     created and assigned to the instances. See [[https://cloud.google.com/vpc/docs/using-firewalls][here]].
 
-  - SSH_KEY : Can use to access the vps created above. See documentation for how use it in 
+  - SSH_KEY : An ssh key that can be used to access the machines
+    created above. You can create a new key or use an existing
+    one. The steps for creating a new key or using an existing one
+    differ from provider to provider. Documentation for AWS and GCP
+    can be found below.
     - GCP [[https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys][here]]
     - AWS [[https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html][here]]
 ** Machine Setup
@@ -33,7 +40,8 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
       curl -fsSL https://get.docker.com -o get-docker.sh
       CHANNEL="test" sh get-docker.sh
     #+END_SRC
-    This will also install git. If you are not using this method, you can install git using 
+    This will also install git. If you are not using this method, you
+    can install git using
      #+BEGIN_SRC shell-script
       sudo apt-get update 
       sudo apt-get install git
@@ -57,13 +65,16 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
       git --version
     #+END_SRC
 
-  - Place the ssh key to server which suppose to run nginx service
+  - Place the ssh key to server supposed to run nginx service
 
 ** Deployment
+*** Multiple machine install
   - ssh into the machine where nginx should be run. This node will be
-    used as the docker swarm manager. Let's call this the 'nginx server'
+    used as the docker swarm manager. Let's call this the =nginx
+    server=
 
-  - Clone the deployment repository and checkout to the 'hamon_multiple_host' branch
+  - Clone the deployment repository and checkout to the
+    'hamon_multiple_host' branch
     #+BEGIN_SRC shell-script
       git clone https://github.com/kuchlous/sw-deploy-r2r.git
       cd sw-deploy-r2r
@@ -73,45 +84,85 @@ This documentation will lay out the steps to deploy StoryWeaver on your server
 
   - Edit the 'config' file and set appropriate values.
    
-    'USER' is the username which will be used to ssh into the machines
-    (The default user for all ubuntu machines in aws is 'ubuntu').
+    - 'USER': Set this to the username which will be used to ssh into
+      the machines (The default user for all ubuntu machines in aws is
+      'ubuntu').
 
-    'SSH_KEY' is the path to the ssh key mentioned above.
+    - 'SSH_KEY': The path to the ssh key placed on the =nginx server=
     
-    'SHARED_DIR' is the path to a directory which will be used by the
-    rails application to store logs and other data. It wil be automatically created on the machine
-    which runs the rails application.
-    
-    The names of the services should be set to the IP addresses of the
-    instances which should run them. If multiple services are supposed
-    to run the same machine, the same IP address can be set as the
-    value for those services.(For example if elasticsearch should be
-    on 192.168.1.1 and nginx and rails should be on 192.168.1.2 postgres 
-    and couchbase on 192.168.1.3, then these values in the config would look like
+    - 'SHARED_DIR': Set this to a path on the machine going to run
+      rails application. This path does not have to exist as it wil be
+      automatically created on that machine. This is used by the rails
+      application to store logs and other data. For example, setting
+      it to below value will create a directory named =logs= in the
+      machine running rails and mount it inside the container. The
+      application stores logs inside this directory, which can then be
+      accessed directly from the host machine without going inside the
+      container.
+      #+BEGIN_SRC shell-script
+        SHARED_DIR=/home/ubuntu/logs
+      #+END_SRC 
 
-    #+BEGIN_SRC shell-script
-      ELASTIC=192.168.1.1
-      SW_APP=192.168.1.2
-      NGINX=192.168.1.2
-      POSTGRES=192.168.1.3
+    
+    - The names of the services should be set to the IP addresses of
+      the instances which should run them. An example config setup
+      will look like
+      #+BEGIN_SRC shell-script
+      ELASTIC=192.168.1.110
+      SW_APP=192.168.1.121
+      NGINX=192.168.1.215
+      POSTGRES=192.168.1.12
       COUCH=192.168.1.3
-    #+END_SRC 
+      #+END_SRC 
 
-    For a single machine installation set all values to the same ip
+      You don't necessarily need to have individual machines for all
+      services. The multiple machine setup allows the flexibility of
+      using the same machine to run multiple services. To do this set
+      the config keys of these services to the same value. For
+      example, for a three mmachine setup which runs elasticsearch on
+      its own machine, nginx and rails both on another machine and
+      postgres and couchbase together on another, then their values in
+      the config would look like
+      #+BEGIN_SRC shell-script
+        ELASTIC=192.168.1.1
+        SW_APP=192.168.1.2
+        NGINX=192.168.1.2
+        POSTGRES=192.168.1.3
+        COUCH=192.168.1.3
+      #+END_SRC 
 
-    The other keys are for using third party services. Steps to obtain
-    them are detailed [[https://github.com/kuchlous/sw-deploy-r2r/wiki/Obtaining-api-keys][here]]. If these keys 
-    are not set, then those services will be unusable.If facebook keys are not provided then facebook login will not 
-    work. If google key not set then google will not work
+    - The other keys in the config are for using third party
+      services. Steps to obtain them are detailed [[https://github.com/kuchlous/sw-deploy-r2r/wiki/Obtaining-api-keys][here]]. If these keys
+      are not set, then those services will be unusable.If facebook
+      keys are not provided then facebook login will not work. If
+      google key not set then google will not work
     
   - Run
     #+BEGIN_SRC shell-script
       bash deploy.sh
     #+END_SRC
 
-    Wait for sometime and then go to the ip address of nginx server
+  - Wait for sometime and then go to the ip address of nginx server
     with your browser.
+*** Single machine install
+    Single machine install lets you create a setup where all the
+    services run on the same machine.
 
+    Setting up a single machine system install is the same as setting
+    up a multiple system install except for configuring where each
+    service will go to.
+
+    The names of the all services in the config should be set to the
+    IP address of the machine you are using. For example
+    #+BEGIN_SRC shell-script
+      ELASTIC=192.168.1.110
+      SW_APP=192.168.1.110
+      NGINX=192.168.1.110
+      POSTGRES=192.168.1.110
+      COUCH=192.168.1.110
+    #+END_SRC 
+
+    All the other steps should be followed as is in the multiple machine intstallation.
 ** Development
    This provides dockerized environment for developing 'spp' and 'sw-js' projects.
 
