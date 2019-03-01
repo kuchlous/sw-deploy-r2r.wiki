@@ -115,11 +115,11 @@ to deploy StoryWeaver on your server.
       COUCH=192.168.1.3
       #+END_SRC 
 
-      You don't necessarily need to have individual machines for all
+      You don't necessarily need to use individual machines for all
       services. The multiple machine setup allows the flexibility of
       using the same machine to run multiple services. To do this set
       the config keys of these services to the same value. For
-      example, for a three mmachine setup which runs elasticsearch on
+      example, for a three machine setup which runs elasticsearch on
       its own machine, nginx and rails both on another machine and
       postgres and couchbase together on another, then their values in
       the config would look like
