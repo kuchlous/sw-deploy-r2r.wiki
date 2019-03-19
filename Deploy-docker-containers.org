@@ -94,9 +94,8 @@ to deploy StoryWeaver on your server.
 
     - 'SSH_KEY': The path to the ssh key placed on the =nginx server=
                  
-                /for example:/ If the key is placed at =/home/ubuntu/id_rsa= in nginx server,
-                              here id_rsa is the filename of the private key 
-                              then the value should be =SSH_KEY:/home/ubuntu/id_rsa=
+                /for example:/ If the private key file =id_rsa=  is placed at =/home/ubuntu/= in nginx server,
+                                  then the value should be =SSH_KEY:/home/ubuntu/id_rsa=
     
     - 'SHARED_DIR': Set this to a path on the machine going to run
       rails application. This path does not have to exist as it wil be
